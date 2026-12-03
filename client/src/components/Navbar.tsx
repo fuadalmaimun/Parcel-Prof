@@ -26,16 +26,85 @@ import { UserAvatar } from '@/components/ui';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/', icon: House },
-  { label: 'Services', href: '/services', icon: Sparkles },
   { label: 'Pricing', href: '/fee', icon: Receipt },
-  { label: 'Tracking', href: '/track', icon: Search },
-  { label: 'Branches', href: '/branches', icon: MapPinned },
+  { label: 'About', href: '/about', icon: Building2 },
+  { label: 'Contact', href: '/contact', icon: MapPinned },
+];
+
+const SERVICE_MENU = [
+  { label: 'Express Delivery', href: '/services#express', text: 'Fast nationwide delivery' },
+  { label: 'Safe & Secure', href: '/services#secure', text: 'Protected parcels & payments' },
+  { label: 'Cash on Delivery', href: '/services#cod', text: 'Pay at the door' },
+  { label: 'Live Tracking', href: '/services#tracking', text: 'Follow every step' },
 ];
 
 function isActive(pathname: string, href: string) {
   if (href.startsWith('/#')) return false;
   if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Services dropdown (desktop) with the four real service pages. */
+function ServicesMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const active = pathname === '/services' || pathname.startsWith('/services');
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <Link
+        href="/services"
+        aria-expanded={open}
+        className={`flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
+          active
+            ? 'text-accent-600'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
+        }`}
+      >
+        Services
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
+        {active && (
+          <motion.span
+            layoutId="navbar-active"
+            className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
+          />
+        )}
+      </Link>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.16 }}
+            className="absolute left-0 top-full w-72 pt-2"
+          >
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+              {SERVICE_MENU.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-2.5 transition hover:bg-slate-50"
+                >
+                  <span className="block text-sm font-bold text-navy-950">
+                    {item.label}
+                  </span>
+                  <span className="block text-xs text-slate-500">
+                    {item.text}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 export default function Navbar() {
@@ -115,7 +184,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS.slice(0, 1).map((link) => {
             const active = isActive(pathname, link.href);
             return (
               <Link
@@ -124,7 +193,7 @@ export default function Navbar() {
                 aria-current={active ? 'page' : undefined}
                 className={`relative rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
                   active
-                    ? 'text-brand-700'
+                    ? 'text-accent-600'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
                 }`}
               >
@@ -132,7 +201,31 @@ export default function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="navbar-active"
-                    className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-600"
+                    className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
+                  />
+                )}
+              </Link>
+            );
+          })}
+          <ServicesMenu pathname={pathname} />
+          {NAV_LINKS.slice(1).map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={`relative rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
+                  active
+                    ? 'text-accent-600'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
+                }`}
+              >
+                {link.label}
+                {active && (
+                  <motion.span
+                    layoutId="navbar-active"
+                    className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
                   />
                 )}
               </Link>
@@ -274,6 +367,44 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+              <Link
+                href="/services"
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
+                  <Sparkles className="h-4 w-4" />
+                </span>
+                Services
+              </Link>
+              <div className="ml-11 space-y-1">
+                {SERVICE_MENU.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-navy-950"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/track"
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
+                  <Search className="h-4 w-4" />
+                </span>
+                Track Parcel
+              </Link>
+              <Link
+                href="/branches"
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
+                  <MapPinned className="h-4 w-4" />
+                </span>
+                Branches
+              </Link>
 
               <div className="!mt-4 border-t border-slate-100 pt-4">
                 {user ? (
