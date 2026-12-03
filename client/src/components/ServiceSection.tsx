@@ -65,7 +65,7 @@ export default function ServicesSection() {
           </g>
         </svg>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-3 text-[#F97316] font-semibold text-sm mb-2">
@@ -73,7 +73,7 @@ export default function ServicesSection() {
             Our Services
             <span className="w-8 h-[1.5px] bg-[#F97316]/60" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
+          <h2 className="text-balance text-2xl font-extrabold leading-tight text-[#0F172A] sm:text-3xl lg:text-4xl">
             Comprehensive Delivery Solutions
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base">
@@ -82,14 +82,14 @@ export default function ServicesSection() {
         </div>
 
         {/* Service Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           {services.map((item, idx) => {
             const Icon = item.icon;
             return (
               <Link
                 key={idx}
                 href={item.href}
-                className="bg-white rounded-2xl p-6 text-center border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+                className="rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md sm:p-6"
               >
                 <div className="w-12 h-12 mx-auto rounded-xl bg-slate-900/5 text-[#0F172A] flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6 text-[#0B172A]" />

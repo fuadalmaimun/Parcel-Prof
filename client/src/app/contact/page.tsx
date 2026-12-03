@@ -46,7 +46,7 @@ export default function ContactPage() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="space-y-14 mt-20 sm:space-y-20">
       <FadeIn>
         <section className="relative overflow-hidden rounded-3xl bg-navy-950 px-6 py-12 text-white shadow-2xl sm:px-10 sm:py-16">
           <div className="pointer-events-none absolute inset-0 bg-hero-grid bg-grid opacity-70" />

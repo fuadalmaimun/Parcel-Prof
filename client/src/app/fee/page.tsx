@@ -43,7 +43,7 @@ const RULES = [
 
 export default function FeePage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 mt-10 mb-20 max-w-7xl px-4 sm:px-6 lg:px-8">
       <FadeIn>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

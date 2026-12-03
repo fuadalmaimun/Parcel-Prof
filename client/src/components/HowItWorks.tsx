@@ -58,13 +58,13 @@ export default function HowItWorks() {
             How It Works
             <span className="w-8 h-[1.5px] bg-[#F97316]/60" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
+          <h2 className="text-balance text-2xl font-extrabold leading-tight text-[#0F172A] sm:text-3xl lg:text-4xl">
             Simple Steps to Send Your Parcel
           </h2>
         </div>
 
         {/* 4 Steps */}
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div className="relative mb-12 grid grid-cols-1 gap-6 sm:mb-16 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {steps.map((item) => {
             const Icon = item.icon;
             const isLast = item.step === "4";
@@ -95,7 +95,7 @@ export default function HowItWorks() {
         {/* Nationwide Coverage + Impact Card */}
         <div
           id="coverage"
-          className="bg-[#F1F5F9] rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12"
+          className="mb-10 grid grid-cols-1 items-center gap-6 rounded-3xl bg-[#F1F5F9] p-5 sm:mb-12 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:p-10"
         >
           {/* Bangladesh map with delivery pins (like reference) */}
           <div className="relative mx-auto w-full max-w-[220px] lg:col-span-3">
@@ -162,13 +162,13 @@ export default function HowItWorks() {
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B172A] via-[#152B4E] to-[#1E3A6E] p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="relative z-10 flex items-center gap-4 text-center md:text-left">
+        <div className="relative flex flex-col items-stretch justify-between gap-5 overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B172A] via-[#152B4E] to-[#1E3A6E] p-5 text-white shadow-xl sm:gap-6 sm:p-8 md:flex-row md:items-center lg:p-10">
+          <div className="relative z-10 flex items-center justify-center gap-4 text-center md:justify-start md:text-left">
             <div className="hidden sm:flex w-12 h-12 rotate-12 items-center justify-center text-[#F97316]">
               <Send className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-2xl font-extrabold">Ready to Send Your Parcel?</h3>
+              <h3 className="text-balance text-xl font-extrabold sm:text-2xl">Ready to Send Your Parcel?</h3>
               <p className="text-sm text-slate-300 mt-1">
                 Join thousands of happy customers and experience the best delivery service.
               </p>
@@ -177,7 +177,7 @@ export default function HowItWorks() {
 
           <Link
             href="/customer/book"
-            className="relative z-10 inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-orange-500/30 transition-all shrink-0"
+            className="relative z-10 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-all hover:bg-[#EA580C]"
           >
             Book a Parcel
             <ArrowRight className="w-4 h-4" />

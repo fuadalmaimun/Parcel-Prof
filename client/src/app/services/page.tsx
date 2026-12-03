@@ -82,7 +82,7 @@ const SERVICES = [
 
 export default function ServicesPage() {
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="space-y-14 mt-20 sm:space-y-20">
       {/* Hero */}
       <FadeIn>
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-900 px-6 py-12 text-white shadow-2xl sm:px-10 sm:py-16">
@@ -132,7 +132,7 @@ export default function ServicesPage() {
                     flip ? 'lg:[&>*:first-child]:order-2' : ''
                   }`}
                 >
-                  <div>
+                  <div className="min-w-0">
                     <span
                       className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg ${service.tone}`}
                     >
@@ -162,18 +162,18 @@ export default function ServicesPage() {
                       {service.cta.label} <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
-                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-900 p-8 text-white">
+                  <div className="relative min-w-0 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-900 p-5 text-white sm:p-8">
                     <div className="pointer-events-none absolute inset-0 bg-hero-grid bg-grid opacity-60" />
                     <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent-500/25 blur-2xl" />
                     <div className="relative">
                       <Icon className="h-10 w-10 text-accent-300" />
-                      <p className="mt-6 font-mono text-sm font-bold text-brand-200">
+                      <p className="mt-6 break-words font-mono text-xs font-bold text-brand-200 sm:text-sm">
                         {service.id === 'express' && 'DHK-HQ → CTG-01 · ৳120'}
                         {service.id === 'secure' && 'SSLCommerz · protected'}
                         {service.id === 'cod' && 'Cash at the door · ৳'}
                         {service.id === 'tracking' && 'PP100001 · live'}
                       </p>
-                      <p className="mt-2 text-3xl font-extrabold tracking-tight">
+                      <p className="mt-2 break-words text-2xl font-extrabold tracking-tight sm:text-3xl">
                         {service.id === 'express' && '24–72h'}
                         {service.id === 'secure' && '100%'}
                         {service.id === 'cod' && 'COD'}

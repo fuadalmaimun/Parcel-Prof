@@ -41,7 +41,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="space-y-14 sm:space-y-20 mt-20 mb-20 max-w-7xl px-4 sm:px-6 lg:px-8">
       <FadeIn>
         <section className="relative overflow-hidden rounded-3xl bg-navy-950 px-6 py-12 text-white shadow-2xl sm:px-10 sm:py-16">
           <div className="pointer-events-none absolute inset-0 bg-hero-grid bg-grid opacity-70" />
