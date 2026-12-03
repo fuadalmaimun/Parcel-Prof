@@ -26,7 +26,7 @@ import { UserAvatar } from '@/components/ui';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/', icon: House },
-  { label: 'Services', href: '/#services', icon: Sparkles },
+  { label: 'Services', href: '/services', icon: Sparkles },
   { label: 'Pricing', href: '/fee', icon: Receipt },
   { label: 'Tracking', href: '/track', icon: Search },
   { label: 'Branches', href: '/branches', icon: MapPinned },

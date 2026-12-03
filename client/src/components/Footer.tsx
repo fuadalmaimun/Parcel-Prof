@@ -14,10 +14,10 @@ import {
 } from 'lucide-react';
 
 const SERVICE_LINKS = [
-  { label: 'Nationwide delivery', href: '/#services', icon: Truck },
-  { label: 'Cash on delivery', href: '/#services', icon: Banknote },
-  { label: 'Secure online payment', href: '/#services', icon: ShieldCheck },
-  { label: 'Live parcel tracking', href: '/track', icon: Radar },
+  { label: 'Express delivery', href: '/services#express', icon: Truck },
+  { label: 'Safe & secure', href: '/services#secure', icon: ShieldCheck },
+  { label: 'Cash on delivery', href: '/services#cod', icon: Banknote },
+  { label: 'Live parcel tracking', href: '/services#tracking', icon: Radar },
 ];
 
 const COMPANY_LINKS = [

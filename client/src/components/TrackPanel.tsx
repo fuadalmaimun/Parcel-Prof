@@ -97,15 +97,13 @@ export default function TrackPanel({ initialId = '' }: { initialId?: string }) {
       </FadeIn>
 
       <FadeIn delay={0.05}>
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-900 p-5 text-white shadow-xl sm:p-7">
-          <div className="pointer-events-none absolute inset-0 bg-hero-grid bg-grid opacity-60" />
-          <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/25 blur-2xl" />
+        <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-7">
           <div className="relative">
-            <div className="flex items-center gap-2 text-sm font-semibold">
-              <PackageSearch className="h-4 w-4 text-brand-300" />
+            <div className="flex items-center gap-2 text-sm font-bold text-navy-950">
+              <PackageSearch className="h-4 w-4 text-accent-600" />
               Where is your parcel?
             </div>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Public tracking shows route, status and movement history — never
               personal details.
             </p>
@@ -124,7 +122,7 @@ export default function TrackPanel({ initialId = '' }: { initialId?: string }) {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Tracking ID, e.g. PP100001"
                   aria-label="Tracking ID"
-                  className="w-full rounded-xl border-0 bg-white py-3.5 pl-11 pr-4 font-mono text-base font-semibold uppercase tracking-wide text-navy-950 shadow-sm placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-400 sm:text-sm"
+                  className="input py-3.5 pl-11 pr-4 font-mono uppercase tracking-wide"
                 />
               </div>
               <button className="btn-accent shrink-0 rounded-xl px-6 py-3.5 shadow-lg">
@@ -135,7 +133,7 @@ export default function TrackPanel({ initialId = '' }: { initialId?: string }) {
             <button
               type="button"
               onClick={() => void search('PP100001')}
-              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-200 transition hover:text-white"
+              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-600 transition hover:text-brand-700"
             >
               <Sparkles className="h-3.5 w-3.5" /> Try the demo parcel PP100001
             </button>

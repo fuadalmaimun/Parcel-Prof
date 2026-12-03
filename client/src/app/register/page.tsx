@@ -240,7 +240,7 @@ export default function RegisterPage() {
 
           {error && <p className="alert-error text-sm">{error}</p>}
 
-          <button className="btn-primary w-full" disabled={busy}>
+          <button className="btn-accent w-full" disabled={busy}>
             {busy ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" /> Creating account…
