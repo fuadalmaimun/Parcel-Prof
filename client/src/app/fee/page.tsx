@@ -106,8 +106,8 @@ export default function FeePage() {
             <p className="mt-1 text-xs text-slate-500">
               The same calculation is applied automatically when you book.
             </p>
-            <div className="mt-4 overflow-hidden rounded-xl border border-slate-100">
-              <table className="w-full text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-100">
+              <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-4 py-2.5">Route</th>

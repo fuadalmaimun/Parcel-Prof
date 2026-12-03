@@ -204,7 +204,7 @@ export default function Home() {
                       onChange={(event) => setTrackingId(event.target.value)}
                       placeholder="Enter tracking ID (e.g. PP100001)"
                       aria-label="Tracking ID"
-                      className="w-full rounded-xl border-0 bg-white py-3.5 pl-11 pr-4 text-sm font-semibold text-navy-950 shadow-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-400"
+                      className="w-full rounded-xl border-0 bg-white py-3.5 pl-11 pr-4 text-base font-semibold text-navy-950 shadow-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-400 sm:text-sm"
                     />
                   </div>
                   <button className="btn-accent shrink-0 rounded-xl px-6 py-3.5 text-sm shadow-lg">

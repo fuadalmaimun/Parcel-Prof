@@ -17,7 +17,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { useUserBranch } from '@/hooks/useUserBranch';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { FadeIn, PageHeader, Spinner } from '@/components/ui';
+import { FadeIn, PageHeader, Spinner, UserAvatar } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -58,13 +58,6 @@ function ProfileInner() {
     }
   };
 
-  const initials = user.name
-    .split(' ')
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-
   return (
     <FadeIn>
       <div className="mx-auto max-w-3xl space-y-5">
@@ -78,9 +71,7 @@ function ProfileInner() {
           <div className="pointer-events-none absolute inset-0 bg-hero-grid bg-grid opacity-60" />
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/25 blur-3xl" />
           <div className="relative flex flex-wrap items-center gap-4">
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-2xl font-extrabold ring-1 ring-inset ring-white/15">
-              {initials || <UserRound className="h-7 w-7" />}
-            </span>
+            <UserAvatar name={user.name} photo={user.photo} size="lg" />
             <div className="min-w-0">
               <h2 className="truncate text-2xl font-extrabold tracking-tight">
                 {user.name}

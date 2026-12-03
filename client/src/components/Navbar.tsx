@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { dashboardPathFor, useAuth } from '@/context/AuthContext';
+import { UserAvatar } from '@/components/ui';
 
 const NAV_LINKS = [
   { label: 'Track Parcel', href: '/track', icon: Search },
@@ -34,16 +35,6 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function initialsOf(name: string) {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-}
-
 export default function Navbar() {
   const { user, logout } = useAuth();
   const router = useRouter();
@@ -54,7 +45,6 @@ export default function Navbar() {
   const profileRef = useRef<HTMLDivElement>(null);
 
   const home = user ? dashboardPathFor(user.role) : '/';
-  const initials = user ? initialsOf(user.name) : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -165,9 +155,7 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1 pr-2.5 shadow-soft transition hover:border-slate-300 hover:shadow"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-navy-900 text-xs font-bold text-white">
-                    {initials}
-                  </span>
+                  <UserAvatar name={user.name} photo={user.photo} size="sm" />
                   <span className="hidden max-w-[110px] truncate text-xs font-semibold text-navy-950 md:block">
                     {user.name.split(' ')[0]}
                   </span>

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useUserBranch } from '@/hooks/useUserBranch';
+import { UserAvatar } from '@/components/ui';
 
 type Role = 'customer' | 'operator' | 'admin';
 
@@ -96,18 +97,6 @@ const ROLE_LABEL: Record<Role, string> = {
   operator: 'Branch operator',
   customer: 'Customer',
 };
-
-function initialsOf(name: string) {
-  return (
-    name
-      .split(' ')
-      .filter(Boolean)
-      .map((word) => word[0])
-      .slice(0, 2)
-      .join('')
-      .toUpperCase() || 'PP'
-  );
-}
 
 function matches(pathname: string, item: NavItem) {
   if (item.exact) return pathname === item.href;
@@ -229,8 +218,8 @@ export default function DashboardShell({
             isCollapsed ? 'justify-center' : ''
           }`}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold text-white ring-2 ring-white/10">
-            {initialsOf(displayName)}
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center">
+            <UserAvatar name={displayName} photo={user?.photo} size="md" />
           </span>
           {!isCollapsed && (
             <span className="min-w-0">
@@ -407,9 +396,7 @@ export default function DashboardShell({
                   aria-haspopup="menu"
                   className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1 pr-2 shadow-soft transition hover:border-slate-300"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-navy-900 text-xs font-bold text-white">
-                    {initialsOf(displayName)}
-                  </span>
+                  <UserAvatar name={displayName} photo={user?.photo} size="sm" />
                   <span className="hidden max-w-[120px] truncate text-xs font-semibold text-navy-950 md:block">
                     {displayName}
                   </span>

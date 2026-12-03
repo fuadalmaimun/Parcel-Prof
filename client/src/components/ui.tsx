@@ -260,6 +260,53 @@ export function SectionHeading({
   );
 }
 
+/** Avatar showing the user's photo (e.g. Google profile picture) with an
+ * initials fallback. `size` controls the box dimensions. */
+export function UserAvatar({
+  name,
+  photo,
+  size = 'md',
+}: {
+  name: string;
+  photo?: string | null;
+  size?: 'sm' | 'md' | 'lg';
+}) {
+  const sizes = {
+    sm: 'h-8 w-8 text-xs rounded-full',
+    md: 'h-9 w-9 text-xs rounded-full',
+    lg: 'h-16 w-16 text-2xl rounded-2xl',
+  } as const;
+  const initials =
+    name
+      .split(' ')
+      .filter(Boolean)
+      .map((word) => word[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase() || 'PP';
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photo}
+        alt={name}
+        referrerPolicy="no-referrer"
+        className={`${sizes[size]} shrink-0 object-cover ring-2 ring-white/20`}
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
+      />
+    );
+  }
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center bg-gradient-to-br from-brand-600 to-navy-900 font-bold text-white ${sizes[size]}`}
+    >
+      {initials}
+    </span>
+  );
+}
+
 /** Centred loading indicator. */
 export function Spinner({ label = 'Loading…' }: { label?: string }) {
   return (
