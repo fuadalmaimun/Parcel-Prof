@@ -6,30 +6,17 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Building2,
   ChevronDown,
-  House,
   LayoutDashboard,
   LogIn,
   LogOut,
-  MapPinned,
   Menu,
   Package,
-  Receipt,
-  Search,
-  Sparkles,
   UserRound,
   X,
 } from 'lucide-react';
 import { dashboardPathFor, useAuth } from '@/context/AuthContext';
 import { UserAvatar } from '@/components/ui';
-
-const NAV_LINKS = [
-  { label: 'Home', href: '/', icon: House },
-  { label: 'Pricing', href: '/fee', icon: Receipt },
-  { label: 'About', href: '/about', icon: Building2 },
-  { label: 'Contact', href: '/contact', icon: MapPinned },
-];
 
 const SERVICE_MENU = [
   { label: 'Express Delivery', href: '/services#express', text: 'Fast nationwide delivery' },
@@ -38,92 +25,23 @@ const SERVICE_MENU = [
   { label: 'Live Tracking', href: '/services#tracking', text: 'Follow every step' },
 ];
 
-function isActive(pathname: string, href: string) {
-  if (href.startsWith('/#')) return false;
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-/** Services dropdown (desktop) with the four real service pages. */
-function ServicesMenu({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const active = pathname === '/services' || pathname.startsWith('/services');
-  return (
-    <div
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      <Link
-        href="/services"
-        aria-expanded={open}
-        className={`flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
-          active
-            ? 'text-accent-600'
-            : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
-        }`}
-      >
-        Services
-        <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`}
-        />
-        {active && (
-          <motion.span
-            layoutId="navbar-active"
-            className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
-          />
-        )}
-      </Link>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.16 }}
-            className="absolute left-0 top-full w-72 pt-2"
-          >
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
-              {SERVICE_MENU.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-2.5 transition hover:bg-slate-50"
-                >
-                  <span className="block text-sm font-bold text-navy-950">
-                    {item.label}
-                  </span>
-                  <span className="block text-xs text-slate-500">
-                    {item.text}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+const MOBILE_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Pricing', href: '/fee' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Track Parcel', href: '/track' },
+  { label: 'Branches', href: '/branches' },
+];
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
-
-  const home = user ? dashboardPathFor(user.role) : '/';
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -155,92 +73,86 @@ export default function Navbar() {
     router.push('/');
   };
 
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header
-      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
-        scrolled
-          ? 'border-slate-200/80 bg-white/90 shadow-soft backdrop-blur-xl'
-          : 'border-transparent bg-white/75 backdrop-blur-md'
-      }`}
-    >
-      <div
-        className={`mx-auto flex max-w-7xl items-center gap-3 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
-          scrolled ? 'py-2' : 'py-3'
-        }`}
-      >
-        <Link href={home} className="group flex shrink-0 items-center gap-3">
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-brand-700 shadow-soft ring-1 ring-inset ring-white/20 transition-transform duration-300 group-hover:scale-105">
-            <Package className="h-5 w-5 text-white" />
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-accent-500" />
-          </span>
-          <span className="leading-none">
-            <span className="block text-[19px] font-extrabold tracking-tight text-navy-950">
-              Parcel<span className="text-brand-600">Pro</span>
-            </span>
-            <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.22em] text-slate-400">
-              Courier &amp; Logistics
-            </span>
+    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0B172A]/95 text-white backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex items-center gap-2.5">
+          <div className="rounded-lg bg-[#F97316] p-2 text-white shadow-md shadow-orange-500/20 transition-transform group-hover:scale-105">
+            <Package className="h-6 w-6" />
+          </div>
+          <span className="text-2xl font-extrabold tracking-tight text-white">
+            Parcel<span className="text-[#F97316]">Pro</span>
           </span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.slice(0, 1).map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? 'page' : undefined}
-                className={`relative rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
-                  active
-                    ? 'text-accent-600'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
-                }`}
-              >
-                {link.label}
-                {active && (
-                  <motion.span
-                    layoutId="navbar-active"
-                    className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
-                  />
-                )}
-              </Link>
-            );
-          })}
-          <ServicesMenu pathname={pathname} />
-          {NAV_LINKS.slice(1).map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? 'page' : undefined}
-                className={`relative rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
-                  active
-                    ? 'text-accent-600'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950'
-                }`}
-              >
-                {link.label}
-                {active && (
-                  <motion.span
-                    layoutId="navbar-active"
-                    className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent-500"
-                  />
-                )}
-              </Link>
-            );
-          })}
+        {/* Desktop Links */}
+        <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+          <Link
+            href="/"
+            className={`py-1 font-semibold ${isActive('/') ? 'border-b-2 border-[#F97316] text-[#F97316]' : 'text-slate-300 hover:text-white'}`}
+          >
+            Home
+          </Link>
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <Link
+              href="/services"
+              className={`flex items-center gap-1 py-2 transition-colors ${pathname.startsWith('/services') ? 'text-[#F97316]' : 'text-slate-300 hover:text-white'}`}
+            >
+              Services <ChevronDown className="h-4 w-4" />
+            </Link>
+            <AnimatePresence>
+              {servicesOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute left-0 top-full w-60 pt-2"
+                >
+                  <div className="rounded-xl border border-slate-800 bg-slate-900 py-2 shadow-xl">
+                    {SERVICE_MENU.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setServicesOpen(false)}
+                        className="block px-4 py-2 hover:bg-slate-800"
+                      >
+                        <span className="block text-sm font-semibold text-white">{item.label}</span>
+                        <span className="block text-xs text-slate-400">{item.text}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <Link href="/fee" className={`transition-colors ${isActive('/fee') ? 'text-[#F97316]' : 'text-slate-300 hover:text-white'}`}>
+            Pricing
+          </Link>
+          <Link href="/about" className={`transition-colors ${isActive('/about') ? 'text-[#F97316]' : 'text-slate-300 hover:text-white'}`}>
+            About
+          </Link>
+          <Link href="/contact" className={`transition-colors ${isActive('/contact') ? 'text-[#F97316]' : 'text-slate-300 hover:text-white'}`}>
+            Contact
+          </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        {/* Auth & CTA */}
+        <div className="hidden items-center gap-5 md:flex">
           {user ? (
             <>
               <Link
                 href={dashboardPathFor(user.role)}
-                className="btn-outline btn-sm hidden sm:inline-flex"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 transition-colors hover:text-white"
               >
-                <LayoutDashboard className="h-3.5 w-3.5" />
+                <LayoutDashboard className="h-4 w-4 text-slate-400" />
                 Dashboard
               </Link>
               <div className="relative" ref={profileRef}>
@@ -249,19 +161,14 @@ export default function Navbar() {
                   onClick={() => setProfileOpen((open) => !open)}
                   aria-expanded={profileOpen}
                   aria-haspopup="menu"
-                  className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1 pr-2.5 shadow-soft transition hover:border-slate-300 hover:shadow"
+                  className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 p-1 pr-2.5 transition hover:border-slate-600"
                 >
                   <UserAvatar name={user.name} photo={user.photo} size="sm" />
-                  <span className="hidden max-w-[110px] truncate text-xs font-semibold text-navy-950 md:block">
+                  <span className="max-w-[110px] truncate text-xs font-semibold text-white">
                     {user.name.split(' ')[0]}
                   </span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 text-slate-400 transition-transform ${
-                      profileOpen ? 'rotate-180' : ''
-                    }`}
-                  />
+                  <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
                 </button>
-
                 <AnimatePresence>
                   {profileOpen && (
                     <motion.div
@@ -270,42 +177,34 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+                      className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-xl"
                     >
-                      <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-                        <p className="truncate text-sm font-bold text-navy-950">
-                          {user.name}
-                        </p>
-                        <p className="truncate text-xs text-slate-500">{user.email}</p>
-                        <span className="mt-1.5 inline-flex rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">
+                      <div className="rounded-xl bg-slate-800 px-3 py-2.5">
+                        <p className="truncate text-sm font-bold text-white">{user.name}</p>
+                        <p className="truncate text-xs text-slate-400">{user.email}</p>
+                        <span className="mt-1.5 inline-flex rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-300">
                           {user.role}
                         </span>
                       </div>
                       <div className="mt-1.5 space-y-0.5">
                         <Link
                           href={dashboardPathFor(user.role)}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
                         >
                           <LayoutDashboard className="h-4 w-4" /> Dashboard
                         </Link>
                         <Link
                           href="/profile"
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
                         >
                           <UserRound className="h-4 w-4" /> My profile
                         </Link>
-                        <Link
-                          href="/"
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
-                        >
-                          <Building2 className="h-4 w-4" /> Public homepage
-                        </Link>
                       </div>
-                      <div className="mt-1.5 border-t border-slate-100 pt-1.5">
+                      <div className="mt-1.5 border-t border-slate-800 pt-1.5">
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/10"
                         >
                           <LogOut className="h-4 w-4" /> Log out
                         </button>
@@ -319,27 +218,30 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="hidden items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950 sm:inline-flex"
+                className="flex items-center gap-2 text-sm font-medium text-slate-200 transition-colors hover:text-white"
               >
-                <LogIn className="h-4 w-4" /> Login
+                <LogIn className="h-4 w-4 text-slate-400" />
+                Login
               </Link>
-              <Link href="/customer/book" className="btn-accent btn-sm hidden sm:inline-flex sm:px-4 sm:py-2.5 sm:text-sm">
+              <Link
+                href="/customer/book"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition-all hover:bg-[#EA580C]"
+              >
                 Book a Parcel
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </>
           )}
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 shadow-soft transition hover:bg-slate-50 lg:hidden"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
+
+        <button
+          onClick={() => setMobileOpen((open) => !open)}
+          className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 md:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
 
       <AnimatePresence>
@@ -348,91 +250,61 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-slate-100 bg-white lg:hidden"
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-slate-800 bg-[#0F172A] md:hidden"
           >
-            <div className="space-y-1 px-4 py-4 sm:px-6">
-              {NAV_LINKS.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    {link.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/services"
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
-                  <Sparkles className="h-4 w-4" />
-                </span>
-                Services
-              </Link>
-              <div className="ml-11 space-y-1">
+            <div className="space-y-1 px-4 pb-6 pt-3">
+              {MOBILE_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive(link.href) ? 'text-[#F97316]' : 'text-slate-300'}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="ml-3 space-y-1 border-l border-slate-800 pl-3">
                 {SERVICE_MENU.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-navy-950"
+                    className="block rounded-lg px-3 py-1.5 text-[13px] text-slate-400"
                   >
                     {item.label}
                   </Link>
                 ))}
               </div>
-              <Link
-                href="/track"
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
-                  <Search className="h-4 w-4" />
-                </span>
-                Track Parcel
-              </Link>
-              <Link
-                href="/branches"
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-navy-950"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-500">
-                  <MapPinned className="h-4 w-4" />
-                </span>
-                Branches
-              </Link>
-
-              <div className="!mt-4 border-t border-slate-100 pt-4">
+              <div className="flex flex-col gap-3 border-t border-slate-800 pt-4">
                 {user ? (
                   <>
                     <Link
                       href={dashboardPathFor(user.role)}
-                      className="btn-accent w-full"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] py-2.5 text-sm font-semibold text-white"
                     >
                       <LayoutDashboard className="h-4 w-4" /> Go to dashboard
                     </Link>
-                    <div className="mt-2 grid grid-cols-2 gap-2">
-                      <Link href="/profile" className="btn-outline">
-                        <UserRound className="h-4 w-4" /> Profile
-                      </Link>
-                      <button onClick={handleLogout} className="btn-outline !text-red-600">
-                        <LogOut className="h-4 w-4" /> Logout
-                      </button>
-                    </div>
+                    <button
+                      onClick={handleLogout}
+                      className="rounded-full border border-slate-700 py-2.5 text-sm font-semibold text-red-400"
+                    >
+                      Log out
+                    </button>
                   </>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2">
-                    <Link href="/login" className="btn-outline">
-                      <LogIn className="h-4 w-4" /> Login
+                  <>
+                    <Link
+                      href="/login"
+                      className="rounded-full border border-slate-700 py-2.5 text-center text-sm font-medium text-white"
+                    >
+                      Login
                     </Link>
-                    <Link href="/customer/book" className="btn-accent">
+                    <Link
+                      href="/customer/book"
+                      className="rounded-full bg-[#F97316] py-2.5 text-center text-sm font-semibold text-white"
+                    >
                       Book a Parcel
                     </Link>
-                  </div>
+                  </>
                 )}
               </div>
             </div>
