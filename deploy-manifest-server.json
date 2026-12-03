@@ -1,0 +1,232 @@
+[
+ {
+  "file": ".env.example",
+  "sha": "2299a6128764df2e0efc7db7fadc8f13671f45d0",
+  "size": 1005
+ },
+ {
+  "file": ".gitignore",
+  "sha": "4b158a8525b953f1a3d85e1564b1f42067afbf45",
+  "size": 35
+ },
+ {
+  "file": "CODE_GUIDE.md",
+  "sha": "ff0f950c47bb3c58604de6afbc2fb6bc7d1c44c2",
+  "size": 9750
+ },
+ {
+  "file": "package-lock.json",
+  "sha": "6ca4bc5ec6bf8db3cf0e8e20c6b4d369dcf8e2bc",
+  "size": 94558
+ },
+ {
+  "file": "package.json",
+  "sha": "8fe5f5604801b808124f3d087d88b3b5a6feb744",
+  "size": 734
+ },
+ {
+  "file": "tsconfig.json",
+  "sha": "8b5b138cb21bc1197aec239436224450e33a1a8f",
+  "size": 337
+ },
+ {
+  "file": "vercel.json",
+  "sha": "5123ae74ba7d9fbbc0efcc3fe99208459dd8bed4",
+  "size": 118
+ },
+ {
+  "file": "src/app.ts",
+  "sha": "662333c1c6b3b896eb564dae1002d663886cee85",
+  "size": 1465
+ },
+ {
+  "file": "src/seed.ts",
+  "sha": "2630fb4103dc34eea438da72369cd7bc6ce466c4",
+  "size": 12444
+ },
+ {
+  "file": "src/server.ts",
+  "sha": "1fb9fa9ac6258da50d081e3e9f803fc45983f6a0",
+  "size": 1255
+ },
+ {
+  "file": "src/config/db.ts",
+  "sha": "dbef143bdacc5d88eb5e6337009f7754e484441a",
+  "size": 2325
+ },
+ {
+  "file": "src/config/env.ts",
+  "sha": "f563d87ed6f6a012859fe56f08c904ff843c39c3",
+  "size": 1971
+ },
+ {
+  "file": "src/errors/AppError.ts",
+  "sha": "a42fe1e24bb6ca9920c7afbf6fa72d16cf902f2d",
+  "size": 487
+ },
+ {
+  "file": "src/utils/catchAsync.ts",
+  "sha": "094d8784298499fc7b30c49349da5353641f62d0",
+  "size": 436
+ },
+ {
+  "file": "src/utils/sendResponse.ts",
+  "sha": "c50f01ee93c07bfd84042f5f78866d72eeda8d36",
+  "size": 519
+ },
+ {
+  "file": "src/middlewares/auth.ts",
+  "sha": "9acb9e3d48a80ebd52f1f881724ede97439c3662",
+  "size": 2462
+ },
+ {
+  "file": "src/middlewares/globalErrorHandler.ts",
+  "sha": "90a3890636a55369a30705a80d8f00f2f7f8c8b1",
+  "size": 1611
+ },
+ {
+  "file": "src/modules/admin.route.ts",
+  "sha": "77b10a186db4e0d4323b2e4ce9d6e82db81fab23",
+  "size": 392
+ },
+ {
+  "file": "src/modules/auth.route.ts",
+  "sha": "f9b750a524dc7c93b40a83ac8d512eafb233e806",
+  "size": 631
+ },
+ {
+  "file": "src/modules/branches.route.ts",
+  "sha": "79e765ab2dac343befa0566450e790f5ca179e1b",
+  "size": 609
+ },
+ {
+  "file": "src/modules/parcels.route.ts",
+  "sha": "da012f5c4705e16dfcbd758c70b2017c7d1d232d",
+  "size": 1636
+ },
+ {
+  "file": "src/modules/payments.route.ts",
+  "sha": "70f2f41b85e61d4c4432496833977522bada2701",
+  "size": 1197
+ },
+ {
+  "file": "src/modules/users.route.ts",
+  "sha": "c83307158315219982e94577cb096107ce8df6cb",
+  "size": 877
+ },
+ {
+  "file": "src/modules/auth/auth.controller.ts",
+  "sha": "d6ae6233480866224067cf0c350c62b6be34b98c",
+  "size": 3410
+ },
+ {
+  "file": "src/modules/auth/auth.service.ts",
+  "sha": "c4d441b3619936c2b04b3b3bf93f008908539802",
+  "size": 5354
+ },
+ {
+  "file": "src/modules/users/user.controller.ts",
+  "sha": "017432b91135b280e103ae4a621b6d0e4b3e1e83",
+  "size": 2852
+ },
+ {
+  "file": "src/modules/users/user.interface.ts",
+  "sha": "6680d777c7fa7fd1cb0af3a9c64a97d7f6c4f081",
+  "size": 739
+ },
+ {
+  "file": "src/modules/users/user.model.ts",
+  "sha": "eb6a5da0c3cc57ff71a81abb3ba2fdc0f235b0fc",
+  "size": 1676
+ },
+ {
+  "file": "src/modules/users/user.service.ts",
+  "sha": "f286bd52a75bed92a804bb8a75f97bada3df268d",
+  "size": 3843
+ },
+ {
+  "file": "src/modules/branches/branch.controller.ts",
+  "sha": "7b0163f26aa91fd8f85e888cf2d97cfcf7d6b684",
+  "size": 2157
+ },
+ {
+  "file": "src/modules/branches/branch.interface.ts",
+  "sha": "713792b14e81b60b755602fd4e00fe07a09d6cd6",
+  "size": 388
+ },
+ {
+  "file": "src/modules/branches/branch.model.ts",
+  "sha": "c9a2068cfe4415bae36552fd67260a6a5a765c1a",
+  "size": 1111
+ },
+ {
+  "file": "src/modules/branches/branch.service.ts",
+  "sha": "cc316427734980315cb95766a7729434e51563ae",
+  "size": 2234
+ },
+ {
+  "file": "src/modules/parcels/parcel.controller.ts",
+  "sha": "fd181120d42d8f63536c7a7e83e3c6337998b5ab",
+  "size": 4838
+ },
+ {
+  "file": "src/modules/parcels/parcel.fee.ts",
+  "sha": "41cb2b2f23eacb360675db749675dbcab8f32074",
+  "size": 807
+ },
+ {
+  "file": "src/modules/parcels/parcel.interface.ts",
+  "sha": "245ec5ee8464fffa0dcfdf959dbbe7a3ee0b8106",
+  "size": 1400
+ },
+ {
+  "file": "src/modules/parcels/parcel.model.ts",
+  "sha": "8d0a5ff282baeaa2574d5a1c3229b3d7318fd372",
+  "size": 2787
+ },
+ {
+  "file": "src/modules/parcels/parcel.service.ts",
+  "sha": "652bd99479338b1e13c58cb58e31142cad5ad781",
+  "size": 16914
+ },
+ {
+  "file": "src/modules/payments/payment.controller.ts",
+  "sha": "121385ba870c8b8f141e26154910529d4a5dd4e4",
+  "size": 3272
+ },
+ {
+  "file": "src/modules/payments/payment.interface.ts",
+  "sha": "a4198b6059bab459b496318ec0322dd1c02f33f6",
+  "size": 576
+ },
+ {
+  "file": "src/modules/payments/payment.model.ts",
+  "sha": "cb0575192e7ebd8c6b88a79ee244c8c74cf82369",
+  "size": 1066
+ },
+ {
+  "file": "src/modules/payments/payment.service.ts",
+  "sha": "e9f0c6944f270233325d5e4ff5bd3823b20ff1bd",
+  "size": 10509
+ },
+ {
+  "file": "src/modules/admin/admin.controller.ts",
+  "sha": "5e923240b9e034721dcb26e007ca96079afa4e8b",
+  "size": 607
+ },
+ {
+  "file": "src/modules/admin/admin.service.ts",
+  "sha": "f825c3233f5421fd7b7c63583b3304a341fb1a27",
+  "size": 1970
+ },
+ {
+  "file": "src/routes/index.ts",
+  "sha": "52b6fb6d685da30921aebd6d0993bb7df4ede843",
+  "size": 960
+ },
+ {
+  "file": "api/index.ts",
+  "sha": "13ee8410c8111c7222ebe51cdba53ea199315f00",
+  "size": 792
+ }
+]

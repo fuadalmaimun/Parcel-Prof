@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-100 font-sans text-slate-800 antialiased;
+}
+
+/* ---------- Reusable building blocks (one class per job) ---------- */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-white shadow-sm hover:bg-accent-600 active:bg-accent-700;
+  }
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-500 hover:text-brand-700;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white shadow-sm hover:bg-red-700;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* Cards & layout */
+  .card {
+    @apply rounded-xl border border-slate-200/70 bg-white p-5 shadow-card;
+  }
+  .card-hover {
+    @apply card transition hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+  .page-title {
+    @apply text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-slate-500;
+  }
+  .section-title {
+    @apply text-lg font-bold text-slate-900;
+  }
+
+  /* Forms */
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  /* Badges & chips */
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-booked {
+    @apply badge bg-slate-100 text-slate-700;
+  }
+  .badge-received_at_origin {
+    @apply badge bg-sky-100 text-sky-800;
+  }
+  .badge-in_transit {
+    @apply badge bg-indigo-100 text-indigo-800;
+  }
+  .badge-received_at_destination {
+    @apply badge bg-violet-100 text-violet-800;
+  }
+  .badge-out_for_delivery {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+  .badge-delivered {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+  .badge-failed {
+    @apply badge bg-red-100 text-red-800;
+  }
+  .badge-cancelled {
+    @apply badge bg-slate-200 text-slate-600;
+  }
+  .badge-pending {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+  .badge-paid {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply rounded-lg border px-4 py-3 text-sm;
+  }
+  .alert-error {
+    @apply alert border-red-200 bg-red-50 text-red-800;
+  }
+  .alert-success {
+    @apply alert border-emerald-200 bg-emerald-50 text-emerald-800;
+  }
+
+  /* Hero decoration: soft dotted pattern for the landing hero */
+  .hero-dots {
+    background-image: radial-gradient(
+      rgb(255 255 255 / 0.16) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+}
