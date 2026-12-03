@@ -8,3 +8,5 @@ build/
 .mongo-data/
 *.log
 .DS_Store
+
+.vercel
