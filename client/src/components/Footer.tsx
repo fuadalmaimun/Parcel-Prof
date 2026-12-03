@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Package, Send } from "lucide-react";
+import { Facebook, Linkedin, Package, Send, Twitter, Youtube } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -32,6 +32,20 @@ export default function Footer() {
             <p className="text-sm text-slate-400">
               Smart Delivery. Better Tomorrow.
             </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a href="#" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition hover:border-[#F97316] hover:text-white">
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a href="#" aria-label="YouTube" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition hover:border-[#F97316] hover:text-white">
+                <Youtube className="h-4 w-4" />
+              </a>
+              <a href="#" aria-label="LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition hover:border-[#F97316] hover:text-white">
+                <Linkedin className="h-4 w-4" />
+              </a>
+              <a href="#" aria-label="X" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition hover:border-[#F97316] hover:text-white">
+                <Twitter className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}

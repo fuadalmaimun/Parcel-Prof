@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <div className="space-y-0">
       <HeroVisual />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-20 mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
         <TrackPanel />
       </div>
       <ServiceSection />

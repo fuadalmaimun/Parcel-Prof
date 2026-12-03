@@ -10,17 +10,14 @@ import {
   Clock,
   Copy,
   MapPin,
-  PackageSearch,
   Radar,
   Search,
-  Sparkles,
   Truck,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { api, STATUS_LABELS, type PublicTracking } from '@/lib/api';
 import ParcelTimeline from '@/components/ParcelTimeline';
 import {
-  EmptyState,
   ErrorBox,
   SkeletonRows,
   StatusBadge,
@@ -271,21 +268,6 @@ export default function TrackPanel({ initialId = '' }: { initialId?: string }) {
           </motion.div>
         )}
 
-        {!result && !loading && !error && !initialId && (
-          <EmptyState
-            icon={<PackageSearch className="h-7 w-7" />}
-            title="Nothing tracked yet"
-            sub="Try a demo tracking ID like PP100001 — or book a parcel to get your own."
-            action={
-              <button
-                onClick={() => void search('PP100001')}
-                className="btn-primary btn-sm"
-              >
-                Track demo parcel <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            }
-          />
-        )}
       </div>
     </div>
   );

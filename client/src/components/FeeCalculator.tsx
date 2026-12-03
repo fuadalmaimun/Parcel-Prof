@@ -64,7 +64,7 @@ export default function FeeCalculator({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-lg lg:grid-cols-12">
           {/* Left Dark Navy Banner */}
-          <div className="flex items-center gap-4 bg-gradient-to-br from-[#0B172A] to-[#162C50] p-7 text-white lg:col-span-4">
+          <div className="relative flex items-center gap-4 bg-gradient-to-br from-[#0B172A] to-[#162C50] p-7 text-white lg:col-span-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F97316] shadow-lg shadow-orange-500/30">
               <Calculator className="h-6 w-6 text-white" />
             </div>
@@ -76,6 +76,10 @@ export default function FeeCalculator({
                 Calculate your delivery fee in just a few clicks.
               </p>
             </div>
+            <svg aria-hidden viewBox="0 0 60 30" className="absolute -bottom-1 right-3 h-8 w-14 text-[#F97316]">
+              <path d="M2 26 C 18 8, 36 8, 52 10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <path d="M45 4 L54 10 L45 17" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
 
           {/* Right Form Controls */}
@@ -93,7 +97,7 @@ export default function FeeCalculator({
                   }}
                   className={selectCls}
                 >
-                  <option value="">Select Branch</option>
+                  <option value="">Select District</option>
                   {branches.map((b) => (
                     <option key={b._id} value={b._id}>
                       {b.name} ({b.code})
@@ -114,7 +118,7 @@ export default function FeeCalculator({
                   }}
                   className={selectCls}
                 >
-                  <option value="">Select Branch</option>
+                  <option value="">Select District</option>
                   {branches.map((b) => (
                     <option key={b._id} value={b._id}>
                       {b.name} ({b.code})
@@ -125,21 +129,28 @@ export default function FeeCalculator({
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Weight (kg)
+                  Package Weight
                 </label>
-                <input
-                  type="number"
-                  min="0.1"
-                  step="0.1"
+                <select
                   value={weight}
                   onChange={(e) => {
                     setWeight(e.target.value);
                     setResult(null);
                   }}
-                  placeholder="e.g. 2.5"
-                  aria-label="Parcel weight in kilograms"
+                  aria-label="Package weight"
                   className={selectCls}
-                />
+                >
+                  <option value="">Select Weight</option>
+                  <option value="0.5">0.5 kg</option>
+                  <option value="1">1 kg</option>
+                  <option value="1.5">1.5 kg</option>
+                  <option value="2">2 kg</option>
+                  <option value="2.5">2.5 kg</option>
+                  <option value="3">3 kg</option>
+                  <option value="5">5 kg</option>
+                  <option value="7">7 kg</option>
+                  <option value="10">10 kg</option>
+                </select>
               </div>
 
               <button
