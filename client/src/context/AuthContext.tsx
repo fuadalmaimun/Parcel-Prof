@@ -16,6 +16,8 @@ export interface RegisterData {
   email: string;
   password: string;
   phone: string;
+  role?: 'customer' | 'operator';
+  branch?: string;
 }
 
 interface AuthState {

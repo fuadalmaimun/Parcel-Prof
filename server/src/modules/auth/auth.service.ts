@@ -9,6 +9,7 @@ import AppError from '../../errors/AppError.js';
 import { env } from '../../config/env.js';
 import User from '../users/user.model.js';
 import type { IUser } from '../users/user.interface.js';
+import Branch from '../branches/branch.model.js';
 
 const signToken = (user: IUser): string =>
   jwt.sign({ id: String(user._id), role: user.role }, env.JWT_SECRET, {
@@ -31,17 +32,35 @@ const register = async (data: {
   email: string;
   password: string;
   phone: string;
+  role?: string;
+  branch?: string;
 }) => {
   const exists = await User.findOne({ email: data.email.toLowerCase() });
   if (exists) throw new AppError(409, 'An account with this email already exists');
 
-  // Public registration is customers only — role is forced, never taken from input.
+  // Public registration allows customer, or operator with a chosen branch.
+  // Anything else (e.g. admin) is forced to customer — never taken as-is.
+  let role: 'customer' | 'operator' = 'customer';
+  let branch: string | undefined;
+  if (data.role === 'operator') {
+    if (!data.branch || typeof data.branch !== 'string' || !data.branch.trim()) {
+      throw new AppError(400, 'Branch is required for operator accounts');
+    }
+    const found = await Branch.findById(data.branch.trim());
+    if (!found || found.active === false) {
+      throw new AppError(400, 'Selected branch is not available');
+    }
+    role = 'operator';
+    branch = String(found._id);
+  }
+
   const user = await User.create({
     name: data.name,
     email: data.email.toLowerCase(),
     password: data.password,
     phone: data.phone,
-    role: 'customer',
+    role,
+    ...(branch ? { branch } : {}),
   });
   return { user: toPublicUser(user), token: signToken(user) };
 };

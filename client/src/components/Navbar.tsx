@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Building2,
   ChevronDown,
+  House,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -24,14 +25,16 @@ import { dashboardPathFor, useAuth } from '@/context/AuthContext';
 import { UserAvatar } from '@/components/ui';
 
 const NAV_LINKS = [
-  { label: 'Track Parcel', href: '/track', icon: Search },
+  { label: 'Home', href: '/', icon: House },
   { label: 'Services', href: '/#services', icon: Sparkles },
   { label: 'Pricing', href: '/fee', icon: Receipt },
+  { label: 'Tracking', href: '/track', icon: Search },
   { label: 'Branches', href: '/branches', icon: MapPinned },
 ];
 
 function isActive(pathname: string, href: string) {
-  if (href.includes('#')) return false;
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -227,11 +230,8 @@ export default function Navbar() {
               >
                 <LogIn className="h-4 w-4" /> Login
               </Link>
-              <Link
-                href="/register"
-                className="btn-primary btn-sm hidden sm:inline-flex sm:px-4 sm:py-2.5 sm:text-sm"
-              >
-                Register
+              <Link href="/customer/book" className="btn-accent btn-sm hidden sm:inline-flex sm:px-4 sm:py-2.5 sm:text-sm">
+                Book a Parcel
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </>
@@ -280,7 +280,7 @@ export default function Navbar() {
                   <>
                     <Link
                       href={dashboardPathFor(user.role)}
-                      className="btn-primary w-full"
+                      className="btn-accent w-full"
                     >
                       <LayoutDashboard className="h-4 w-4" /> Go to dashboard
                     </Link>
@@ -298,8 +298,8 @@ export default function Navbar() {
                     <Link href="/login" className="btn-outline">
                       <LogIn className="h-4 w-4" /> Login
                     </Link>
-                    <Link href="/register" className="btn-primary">
-                      Register
+                    <Link href="/customer/book" className="btn-accent">
+                      Book a Parcel
                     </Link>
                   </div>
                 )}

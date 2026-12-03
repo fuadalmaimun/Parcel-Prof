@@ -19,16 +19,25 @@ const requireFields = (body: Record<string, unknown>, fields: string[]) => {
 
 export const register: RequestHandler = catchAsync(async (req, res) => {
   requireFields(req.body, ['name', 'email', 'password', 'phone']);
-  const { name, email, password, phone } = req.body as {
+  const { name, email, password, phone, role, branch } = req.body as {
     name: string;
     email: string;
     password: string;
     phone: string;
+    role?: string;
+    branch?: string;
   };
   if (password.length < 6) {
     throw new AppError(400, 'Password must be at least 6 characters');
   }
-  const result = await authService.register({ name, email, password, phone });
+  const result = await authService.register({
+    name,
+    email,
+    password,
+    phone,
+    role,
+    branch,
+  });
   sendResponse(res, {
     statusCode: 201,
     success: true,

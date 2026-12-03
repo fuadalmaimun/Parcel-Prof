@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
+  Building2,
   Eye,
   EyeOff,
   Loader2,
@@ -12,8 +13,10 @@ import {
   Mail,
   Phone,
   UserRound,
+  Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { api, type Branch } from '@/lib/api';
 import { dashboardPathFor, useAuth } from '@/context/AuthContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import AuthShell from '@/components/AuthShell';
@@ -29,19 +32,46 @@ export default function RegisterPage() {
     email: '',
     password: '',
     phone: '',
+    role: 'customer' as 'customer' | 'operator',
+    branch: '',
   });
+  const [branches, setBranches] = useState<Branch[]>([]);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    if (form.role !== 'operator') return;
+    api
+      .get<Branch[]>('/branches')
+      .then(setBranches)
+      .catch(() => toast.error('Could not load branches'));
+  }, [form.role]);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (form.role === 'operator' && !form.branch) {
+      const msg = 'Please select your branch';
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
     setBusy(true);
     try {
-      const user = await register(form);
+      const user = await register(
+        form.role === 'operator'
+          ? { ...form }
+          : {
+              name: form.name,
+              email: form.email,
+              password: form.password,
+              phone: form.phone,
+              role: 'customer' as const,
+            },
+      );
       toast.success(`Welcome to ParcelPro, ${user.name}!`);
-      router.push('/customer/parcels');
+      router.push(dashboardPathFor(user.role));
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Registration failed';
       setError(msg);
@@ -65,7 +95,8 @@ export default function RegisterPage() {
   };
 
   const set =
-    (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm({ ...form, [key]: e.target.value });
 
   return (
@@ -73,9 +104,65 @@ export default function RegisterPage() {
       <AuthShell
         badge="Create account"
         title="Start sending with ParcelPro"
-        subtitle="Customer accounts are free. Operators and admins are created by your administrator."
+        subtitle="Free for customers. Join as a branch operator if you work at a branch."
       >
-        <form onSubmit={submit} className="space-y-4">
+        <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account type">
+          {(
+            [
+              { value: 'customer', label: 'Customer', sub: 'Book & track parcels' },
+              { value: 'operator', label: 'Operator', sub: 'Work at a branch' },
+            ] as const
+          ).map((option) => (
+            <label
+              key={option.value}
+              className={`relative cursor-pointer rounded-xl border p-3.5 text-left transition ${
+                form.role === option.value
+                  ? 'border-brand-500 bg-brand-50/60 ring-2 ring-brand-500/15'
+                  : 'border-slate-200 bg-white hover:border-slate-300'
+              }`}
+            >
+              <input
+                type="radio"
+                name="role"
+                value={option.value}
+                checked={form.role === option.value}
+                onChange={() => setForm({ ...form, role: option.value })}
+                className="sr-only"
+              />
+              <span className="flex items-center gap-2 text-sm font-bold text-navy-950">
+                <Users className="h-4 w-4 text-brand-600" />
+                {option.label}
+              </span>
+              <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">
+                {option.sub}
+              </span>
+            </label>
+          ))}
+        </div>
+
+        {form.role === 'operator' && (
+          <label className="mt-4 block">
+            <span className="label">Your branch</span>
+            <div className="relative">
+              <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <select
+                required
+                value={form.branch}
+                onChange={set('branch')}
+                className="input pl-10"
+              >
+                <option value="">Select branch…</option>
+                {branches.map((b) => (
+                  <option key={b._id} value={b._id}>
+                    {b.name} ({b.code})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </label>
+        )}
+
+        <form onSubmit={submit} className="mt-4 space-y-4">
           <label className="block">
             <span className="label">Full name</span>
             <div className="relative">
