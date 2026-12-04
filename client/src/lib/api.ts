@@ -1,5 +1,10 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
+const configuredApiUrl =
+  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
+const API_ORIGIN = configuredApiUrl
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api\/v1$/i, '');
+const API_URL = `${API_ORIGIN}/api/v1`;
 
 export interface ApiResult<T> {
   success: boolean;
@@ -131,7 +136,8 @@ async function request<T>(
   };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  const normalizedPath = path.replace(/^\/+/, '');
+  const res = await fetch(`${API_URL}/${normalizedPath}`, { ...options, headers });
   const json = (await res.json().catch(() => ({}))) as ApiResult<T> & {
     message?: string;
   };
